@@ -1,19 +1,16 @@
 import SwiftUI
 
 struct MainView: View {
-    @Environment(SongViewModel.self) private var songViewModel
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("HOLAAAAAA")
-            
 
+    var body: some View {
+        TabView {
+            Tab("Songs", systemImage: "music.note") {
+                SongView()
+            }
+            Tab("Music Videos", systemImage: "play.rectangle") {
+                MusicVideoView()
+            }
         }
-        .task {
-                    songViewModel.search("rosalía")                }
-        .padding()
     }
 }
 
