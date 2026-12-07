@@ -4,15 +4,20 @@
 //
 //  Created by user306183 on 11/23/26.
 //
+//@Environment(RoomStore.self) private var ls
 
 import SwiftUI
 
+
+
 struct MusicVideoView: View {
+    @Environment(MusicVideoViewModel.self) private var viewModel
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text("Music Videos")
     }
 }
 
 #Preview {
-    MusicVideoView()
+    MusicVideoView().environment(MusicVideoViewModel())
 }

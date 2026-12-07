@@ -8,11 +8,13 @@
 import SwiftUI
 
 struct SongView: View {
+    @Environment(SongViewModel.self) private var viewModel
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        Text("Songs")
     }
 }
 
 #Preview {
-    SongView()
+    SongView().environment(SongViewModel())
 }

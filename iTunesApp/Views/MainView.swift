@@ -10,13 +10,6 @@ struct MainView: View {
             Text("HOLAAAAAA")
             
 
-
-            List(songViewModel.songs) { song in
-                VStack(alignment: .leading) {
-                    Text(song.trackName).bold()
-                    Text(song.artistName).foregroundStyle(.secondary)
-                }
-            }
         }
         .task {
                     songViewModel.search("rosalía")                }
