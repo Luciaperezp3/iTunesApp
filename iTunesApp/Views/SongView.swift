@@ -30,12 +30,20 @@ struct SongView: View {
                         Text("No hay resultados para \"\(searchText)\"")
                             .foregroundStyle(.secondary)
                     } else {
-                        List(songs) { song in
-                            VStack(alignment: .leading) {
-                                Text(song.trackName).bold()
-                                Text(song.artistName).foregroundStyle(.secondary)
+                        ScrollView {
+                            LazyVStack(spacing: 16) {
+                                ForEach(songs) { song in
+                                    NavigationLink {
+                                        Text(song.trackName)
+                                    } label : {
+                                        CardView(
+                                            artworkURL: song.artworkUrl100, trackName: song.trackName, artistName: song.artistName, primaryGenreName: song.primaryGenreName, releaseDate: song.releaseDate, fallBackIcon: "music.note"
+                                        )
+                                    }.buttonStyle(.plain)
+                                }
                             }
-                        }
+                        }.padding(.horizontal, 16)
+                            .padding(.vertical, 12)
                     }
 
                 // 4. Error con botón de reintentar
@@ -52,7 +60,7 @@ struct SongView: View {
                     .buttonStyle(.borderedProminent)
                 }
             }
-            .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationTitle("Songs")
             .searchable(text: $searchText, prompt: "Busca una canción")
             .onSubmit(of: .search) {

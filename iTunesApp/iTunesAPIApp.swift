@@ -9,8 +9,8 @@ struct iTunesAPIApp: App {
     var body: some Scene {
         WindowGroup {
             MainView()
-                .environment(SongViewModel())
-                .environment(MusicVideoViewModel())
+                .environment(songViewModel)
+                .environment(musicVideoViewModel)
         }
     }
 }

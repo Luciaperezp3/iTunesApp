@@ -30,12 +30,20 @@ struct MusicVideoView: View {
                         Text("No hay resultados para \"\(searchText)\"")
                             .foregroundStyle(.secondary)
                     } else {
-                        List(videos) { video in
-                            VStack(alignment: .leading) {
-                                Text(video.trackName).bold()
-                                Text(video.artistName).foregroundStyle(.secondary)
+                        ScrollView {
+                            LazyVStack(spacing: 16) {
+                                ForEach(videos) { video in
+                                    NavigationLink {
+                                        Text(video.trackName)
+                                    } label : {
+                                        CardView(
+                                            artworkURL: video.artworkUrl100, trackName: video.trackName, artistName: video.artistName, primaryGenreName: video.primaryGenreName, releaseDate: video.releaseDate, fallBackIcon: "play.rectangle"
+                                        )
+                                    }.buttonStyle(.plain)
+                                }
                             }
-                        }
+                        }.padding(.horizontal, 16)
+                            .padding(.vertical, 12)
                     }
 
                 // 4. Error con botón de reintentar
@@ -52,7 +60,7 @@ struct MusicVideoView: View {
                     .buttonStyle(.borderedProminent)
                 }
             }
-            .padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationTitle("Music Videos")
             .searchable(text: $searchText, prompt: "Busca un videoclip")
             .onSubmit(of: .search) {
