@@ -4,12 +4,14 @@ struct MainView: View {
 
     var body: some View {
         TabView {
-            Tab("Songs", systemImage: "music.note") {
-                SongView()
-            }
-            Tab("Music Videos", systemImage: "play.rectangle") {
-                MusicVideoView()
-            }
+            SongView()
+                .tabItem {
+                    Label("Songs", systemImage: "music.note")
+                }
+            MusicVideoView()
+                .tabItem {
+                    Label("Music Videos", systemImage: "play.rectangle")
+                }
         }
     }
 }

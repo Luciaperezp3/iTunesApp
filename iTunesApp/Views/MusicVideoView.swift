@@ -3,17 +3,19 @@ import SwiftUI
 struct MusicVideoView: View {
     @Environment(MusicVideoViewModel.self) private var viewModel
     @State private var searchText = ""
-    
+
     var body: some View {
         NavigationStack {
-            Group {
+            VStack {
                 switch viewModel.state {
 
                 // 1. Estado inicial
                 case .idle:
-                    ContentUnavailableView("Busca videoclips",
-                                           systemImage: "play.rectangle",
-                                           description: Text("Empieza a escribir para buscar..."))
+                    Image(systemName: "play.rectangle")
+                        .font(.largeTitle)
+                        .foregroundStyle(.secondary)
+                    Text("Empieza a escribir para buscar...")
+                        .foregroundStyle(.secondary)
 
                 // 2. Cargando
                 case .loading:
@@ -22,7 +24,11 @@ struct MusicVideoView: View {
                 // 3. Con resultados o sin resultados
                 case .loaded(let videos):
                     if videos.isEmpty {
-                        ContentUnavailableView.search(text: searchText)
+                        Image(systemName: "magnifyingglass")
+                            .font(.largeTitle)
+                            .foregroundStyle(.secondary)
+                        Text("No hay resultados para \"\(searchText)\"")
+                            .foregroundStyle(.secondary)
                     } else {
                         List(videos) { video in
                             VStack(alignment: .leading) {
@@ -34,15 +40,19 @@ struct MusicVideoView: View {
 
                 // 4. Error con botón de reintentar
                 case .error(let message):
-                    ContentUnavailableView {
-                        Label("Algo ha fallado", systemImage: "wifi.exclamationmark")
-                    } description: {
-                        Text(message)
-                    } actions: {
-                        Button("Reintentar") { viewModel.retry() }
+                    Image(systemName: "wifi.exclamationmark")
+                        .font(.largeTitle)
+                        .foregroundStyle(.red)
+                    Text(message)
+                        .foregroundStyle(.red)
+                        .multilineTextAlignment(.center)
+                    Button("Reintentar") {
+                        viewModel.retry()
                     }
+                    .buttonStyle(.borderedProminent)
                 }
             }
+            .padding()
             .navigationTitle("Music Videos")
             .searchable(text: $searchText, prompt: "Busca un videoclip")
             .onSubmit(of: .search) {
@@ -53,7 +63,6 @@ struct MusicVideoView: View {
                     viewModel.search("")
                 }
             }
-                
         }
     }
 }
