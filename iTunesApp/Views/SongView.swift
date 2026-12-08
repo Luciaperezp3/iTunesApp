@@ -34,7 +34,7 @@ struct SongView: View {
                             LazyVStack(spacing: 16) {
                                 ForEach(songs) { song in
                                     NavigationLink {
-                                        Text(song.trackName)
+                                        SongDetailView(song: song)
                                     } label : {
                                         CardView(
                                             artworkURL: song.artworkUrl100, trackName: song.trackName, artistName: song.artistName, primaryGenreName: song.primaryGenreName, releaseDate: song.releaseDate, fallBackIcon: "music.note"
