@@ -60,6 +60,7 @@ struct CardView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: 200)
+            .frame(minHeight: 100)
             .clipped()
             .clipShape(RoundedRectangle(cornerRadius: 16))
             

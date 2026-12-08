@@ -13,9 +13,9 @@ struct SongView: View {
                 case .idle:
                     Image(systemName: "music.note")
                         .font(.largeTitle)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.accent)
                     Text("Empieza a escribir para buscar...")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.accent)
 
                 // 2. Cargando
                 case .loading:
@@ -26,9 +26,9 @@ struct SongView: View {
                     if songs.isEmpty {
                         Image(systemName: "magnifyingglass")
                             .font(.largeTitle)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.accentColorSecondary)
                         Text("No hay resultados para \"\(searchText)\"")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.accentColorSecondary)
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 16) {

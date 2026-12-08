@@ -13,9 +13,9 @@ struct MusicVideoView: View {
                 case .idle:
                     Image(systemName: "play.rectangle")
                         .font(.largeTitle)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.accent)
                     Text("Empieza a escribir para buscar...")
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.accent)
 
                 // 2. Cargando
                 case .loading:
@@ -26,15 +26,15 @@ struct MusicVideoView: View {
                     if videos.isEmpty {
                         Image(systemName: "magnifyingglass")
                             .font(.largeTitle)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.accentColorSecondary)
                         Text("No hay resultados para \"\(searchText)\"")
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(.accentColorSecondary)
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 16) {
                                 ForEach(videos) { video in
                                     NavigationLink {
-                                        Text(video.trackName)
+                                        MusicVideoDetailView(video: video)
                                     } label : {
                                         CardView(
                                             artworkURL: video.artworkUrl100, trackName: video.trackName, artistName: video.artistName, primaryGenreName: video.primaryGenreName, releaseDate: video.releaseDate, fallBackIcon: "play.rectangle"
