@@ -19,9 +19,10 @@ struct MusicVideoDetailView: View {
                         VideoPlayer(player: AVPlayer(url: url))
                             .frame(height: 200)
                             .clipShape(RoundedRectangle(cornerRadius: 16))
+                    } else {
+                        Text("Vista previa no disponible")
+                            .foregroundStyle(.secondary)
                     }
-                       
-                    
                 }
             }.padding()
             

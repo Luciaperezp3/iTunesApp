@@ -17,18 +17,7 @@ struct DetailView: View {
     
         
     private var formattedReleaseDate: String {
-        guard let releaseDate, !releaseDate.isEmpty else { return "" }
-        
-        let isoFormatter = ISO8601DateFormatter()
-        isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        let standardISOFormatter = ISO8601DateFormatter()
-        
-        if let date = isoFormatter.date(from: releaseDate) ?? standardISOFormatter.date(from: releaseDate) {
-            let outputFormatter = DateFormatter()
-            outputFormatter.dateFormat = "yyyy-MM-dd"
-            return outputFormatter.string(from: date)
-        }
-        
+        guard let releaseDate, !releaseDate.isEmpty else { return "No disponible" }
         return String(releaseDate.prefix(10))
     }
     
