@@ -4,6 +4,7 @@ struct CardView: View {
     let artworkURL: String?
     let trackName: String
     let artistName: String
+    let secondaryText: String?
     let primaryGenreName: String?
     let releaseDate: String?
     var fallBackIcon: String = "music.note"
@@ -62,6 +63,12 @@ struct CardView: View {
                     .font(.headline)
                     .foregroundStyle(.accentColorSecondary)
                     .lineLimit(2)
+                if let secondaryText {
+                    Text(secondaryText)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             
@@ -101,6 +108,7 @@ struct CardView: View {
         artworkURL:  "https://is1-ssl.mzstatic.com/.../100x100bb.jpg",
         trackName: "BESO",
         artistName: "ROSALIA & Rauw Alejandro",
+        secondaryText: "RR - Single",
         primaryGenreName: "Pop Latino",
         releaseDate: "2023-03-24",
         fallBackIcon: "music.note"

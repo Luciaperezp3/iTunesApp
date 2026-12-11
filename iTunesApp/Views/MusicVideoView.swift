@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MusicVideoView: View {
     @Environment(MusicVideoViewModel.self) private var viewModel
+    @Environment(SettingsViewModel.self) private var settingsViewModel
     @State private var searchText = ""
 
     var body: some View {
@@ -32,12 +33,18 @@ struct MusicVideoView: View {
                     } else {
                         ScrollView {
                             LazyVStack(spacing: 16) {
-                                ForEach(videos) { video in
+                                ForEach(viewModel.sorted(videos)) { video in
                                     NavigationLink {
                                         MusicVideoDetailView(video: video)
                                     } label : {
                                         CardView(
-                                            artworkURL: video.artworkUrl100, trackName: video.trackName, artistName: video.artistName, primaryGenreName: video.primaryGenreName, releaseDate: video.releaseDate, fallBackIcon: "play.rectangle"
+                                            artworkURL: video.artworkUrl100,
+                                            trackName: video.trackName,
+                                            artistName: video.artistName,
+                                            secondaryText: video.formattedDuration,
+                                            primaryGenreName: video.primaryGenreName,
+                                            releaseDate: video.releaseDate,
+                                            fallBackIcon: "play.rectangle"
                                         )
                                     }.buttonStyle(.plain)
                                 }
@@ -62,13 +69,32 @@ struct MusicVideoView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationTitle("Music Videos")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Menu {
+                        ForEach(SortOption.allCases, id: \.self) { option in
+                            Button {
+                                viewModel.changeSortOption(to: option)
+                            } label: {
+                                if viewModel.sortOption == option {
+                                    Label(option.rawValue, systemImage: "checkmark")
+                                } else {
+                                    Text(option.rawValue)
+                                }
+                            }
+                        }
+                    } label: {
+                        Label("Ordenar", systemImage: "arrow.up.arrow.down")
+                    }
+                }
+            }
             .searchable(text: $searchText, prompt: "Busca un videoclip")
             .onSubmit(of: .search) {
-                viewModel.search(searchText)
+                viewModel.search(searchText, country: settingsViewModel.country)
             }
             .onChange(of: searchText) { _, newValue in
                 if newValue.isEmpty {
-                    viewModel.search("")
+                    viewModel.search("" , country: settingsViewModel.country)
                 }
             }
         }
@@ -76,5 +102,7 @@ struct MusicVideoView: View {
 }
 
 #Preview {
-    MusicVideoView().environment(MusicVideoViewModel())
+    MusicVideoView()
+        .environment(MusicVideoViewModel())
+        .environment(SettingsViewModel())
 }

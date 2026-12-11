@@ -12,10 +12,17 @@ struct MainView: View {
                 .tabItem {
                     Label("Music Videos", systemImage: "play.rectangle")
                 }
+            SettingsView()
+                .tabItem {
+                    Label("Ajustes", systemImage: "gearshape")
+                }
         }
     }
 }
 
 #Preview {
-    MainView().environment(SongViewModel()).environment(MusicVideoViewModel())
+    MainView()
+        .environment(SongViewModel())
+        .environment(MusicVideoViewModel())
+        .environment(SettingsViewModel())
 }

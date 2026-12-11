@@ -34,4 +34,12 @@ struct MusicVideo: Identifiable, Decodable, Equatable {
     let country: String?
 
     var id: Int { trackId }
+    
+    var formattedDuration: String {
+        guard let millis = trackTimeMillis, millis > 0 else { return "No disponible" }
+        let totalSeconds = millis / 1000
+        let minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        return String(format: "%02d:%02d", minutes, seconds)
+    }
 }
