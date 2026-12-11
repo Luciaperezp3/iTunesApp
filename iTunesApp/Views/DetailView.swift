@@ -17,7 +17,7 @@ struct DetailView: View {
     
         
     private var formattedReleaseDate: String {
-        guard let releaseDate, !releaseDate.isEmpty else { return "No disponible" }
+        guard let releaseDate, !releaseDate.isEmpty else { return "Not available" }
         return String(releaseDate.prefix(10))
     }
     
@@ -66,7 +66,7 @@ struct DetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             
             VStack(alignment: .leading, spacing: 6) {
-                DetailRow(label: "Genre", value: primaryGenreName ?? "No disponible")
+                DetailRow(label: "Genre", value: primaryGenreName ?? "Not available")
                 DetailRow(label: "Release date", value: formattedReleaseDate)
             }
         }

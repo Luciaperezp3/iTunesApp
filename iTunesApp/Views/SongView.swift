@@ -15,12 +15,12 @@ struct SongView: View {
                     Image(systemName: "music.note")
                         .font(.largeTitle)
                         .foregroundStyle(.accent)
-                    Text("Empieza a escribir para buscar...")
+                    Text("Start typing to search...")
                         .foregroundStyle(.accent)
 
                 // 2. Cargando
                 case .loading:
-                    ProgressView("Buscando...")
+                    ProgressView("Searching...")
 
                 // 3. Con resultados o sin resultados
                 case .loaded(let songs):
@@ -28,7 +28,7 @@ struct SongView: View {
                         Image(systemName: "magnifyingglass")
                             .font(.largeTitle)
                             .foregroundStyle(.accentColorSecondary)
-                        Text("No hay resultados para \"\(searchText)\"")
+                        Text("No results for \"\(searchText)\"")
                             .foregroundStyle(.accentColorSecondary)
                     } else {
                         ScrollView {
@@ -61,7 +61,7 @@ struct SongView: View {
                     Text(message)
                         .foregroundStyle(.red)
                         .multilineTextAlignment(.center)
-                    Button("Reintentar") {
+                    Button("Retry") {
                         viewModel.retry()
                     }
                     .buttonStyle(.borderedProminent)
@@ -84,11 +84,11 @@ struct SongView: View {
                             }
                         }
                     } label: {
-                        Label("Ordenar", systemImage: "arrow.up.arrow.down")
+                        Label("Sort", systemImage: "arrow.up.arrow.down")
                     }
                 }
             }
-            .searchable(text: $searchText, prompt: "Busca una canción")
+            .searchable(text: $searchText, prompt: "Search for a song")
             .onSubmit(of: .search) {
                 viewModel.search(searchText , country: settingsViewModel.country)
             }

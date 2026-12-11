@@ -17,7 +17,7 @@ struct CardView: View {
     }
     
     private var formattedReleaseDate: String {
-        guard let releaseDate, !releaseDate.isEmpty else { return "No disponible" }
+        guard let releaseDate, !releaseDate.isEmpty else { return "Not available" }
         return String(releaseDate.prefix(10))
     }
     

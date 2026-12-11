@@ -15,17 +15,17 @@ enum Country: String, CaseIterable {
 
     var name: String {
         switch self {
-        case .spain:         return "🇪🇸 España"
-        case .usa:           return "🇺🇸 Estados Unidos"
-        case .japan:         return "🇯🇵 Japón"
-        case .unitedKingdom: return "🇬🇧 Reino Unido"
-        case .mexico:        return "🇲🇽 México"
-        case .france:        return "🇫🇷 Francia"
-        case .germany:       return "🇩🇪 Alemania"
-        case .italy:         return "🇮🇹 Italia"
-        case .portugal:      return "🇵🇹 Portugal"
-        case .argentina:     return "🇦🇷 Argentina"
-        case .brazil:        return "🇧🇷 Brasil"
+            case .spain:         return "🇪🇸 Spain"
+            case .usa:           return "🇺🇸 United States"
+            case .japan:         return "🇯🇵 Japan"
+            case .unitedKingdom: return "🇬🇧 United Kingdom"
+            case .mexico:        return "🇲🇽 Mexico"
+            case .france:        return "🇫🇷 France"
+            case .germany:       return "🇩🇪 Germany"
+            case .italy:         return "🇮🇹 Italy"
+            case .portugal:      return "🇵🇹 Portugal"
+            case .argentina:     return "🇦🇷 Argentina"
+            case .brazil:        return "🇧🇷 Brazil"
 
         }
     }

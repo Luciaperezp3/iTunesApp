@@ -20,7 +20,7 @@ struct MusicVideoDetailView: View {
                             .frame(height: 200)
                             .clipShape(RoundedRectangle(cornerRadius: 16))
                     } else {
-                        Text("Vista previa no disponible")
+                        Text("Preview not available")
                             .foregroundStyle(.secondary)
                     }
                 }

@@ -4,7 +4,7 @@ struct SongDetailView: View {
     let song: Song
     
     private var formattedPrice: String {
-        guard let price = song.trackPrice else { return "No disponible" }
+        guard let price = song.trackPrice else { return "Not available" }
         let currency = song.currency ?? ""
         return "\(String(format: "%.2f", price)) \(currency)".trimmingCharacters(in: .whitespaces)
     }
@@ -20,7 +20,7 @@ struct SongDetailView: View {
                     Text("Details of song:")
                         .font(.headline)
                     
-                    DetailRow(label: "Album", value: song.collectionName ?? "No disponible")
+                    DetailRow(label: "Album", value: song.collectionName ?? "Not available")
                     DetailRow(label: "Duration", value: song.formattedDuration)
                     DetailRow(label: "Price", value: formattedPrice)
                 }

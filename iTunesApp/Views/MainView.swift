@@ -14,7 +14,7 @@ struct MainView: View {
                 }
             SettingsView()
                 .tabItem {
-                    Label("Ajustes", systemImage: "gearshape")
+                    Label("Settings", systemImage: "gearshape")
                 }
         }
     }

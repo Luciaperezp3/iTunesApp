@@ -6,7 +6,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
                     List {
-                        Section("País del catálogo") {
+                        Section("Store country") {
                             ForEach(Country.allCases, id: \.self) { country in
                                 Button {
                                     settingsViewModel.changeCountry(to: country)
@@ -24,7 +24,7 @@ struct SettingsView: View {
                             }
                         }
                     }
-                    .navigationTitle("Ajustes")
+                    .navigationTitle("Settings")
                 }
     }
 }
